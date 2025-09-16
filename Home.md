@@ -1,7 +1,5 @@
 <img src="https://github.com/lypitech/area/blob/main/md/assets/AREA_1024.png" width=72 alt="Logo of the application"/>
 
-# DEV-500 ‒ `AREA` ‒ Wiki
-
 [Overview](#project)\
 [Stack presentation](#installation)\
 [Development standards](#dev-standards)
@@ -14,6 +12,8 @@
 [Team](#team)
 
 ---
+
+## Overview
 
 The goal of this project is to discover, as a whole, the software platform that you have chosen
 through the creation of a business application.
@@ -39,7 +39,7 @@ OneDrive, X (formerly Twitter), etc).
   - **REAction:** A message is sent on Microsoft Teams
 
 <a name="project-features"></a>
-### Features
+## Features
 
 The application will offer the following functionalities:
 - The user registers on the application in order to obtain an account
