@@ -1,8 +1,7 @@
-<img src="https://github.com/lypitech/area/blob/main/md/assets/AREA_1024.png" width=72 alt="Logo of the application"/>
-
 [Overview](#project)\
 [Stack presentation](#installation)\
 [Development standards](#dev-standards)
+
 - [Commit convention](#dev-standards/commit-convention)
 - [Pull request convention](#dev-standards/pr-convention)
 - [Branch protection](#dev-standards/branch-protection)
