@@ -1,0 +1,1 @@
+<img src="https://github.com/lypitech/area/blob/main/md/assets/AREA_1024.png" width=64 alt="Logo of the application"/>
