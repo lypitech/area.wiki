@@ -1,3 +1,0 @@
-- [[Home]]
-- [[Development standards]]
-- [[Backend API]]
