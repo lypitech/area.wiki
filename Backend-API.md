@@ -4,7 +4,10 @@
 
 This page describes the different endpoint of the app to communicate with the backend
 
-[Login](#login)
+[Login](#login)\
+[Users](#users)\
+[Oauth](#oauth)\
+[Actions](#actions)
 
 # Login
 
@@ -406,3 +409,109 @@ Delete a user by their UUID.
 >   "timestamp": "2025-10-28T10:33:50.888Z"
 > }
 > ```
+
+# Oauth
+
+## GitHub OAuth
+route: _`POST {BASE_URL}/oauth/github`_
+
+Authenticate a user using GitHub OAuth and exchange the OAuth code for an access token.
+
+**Expected body:**
+> ```json
+> {
+>   "code": "<GITHUB_OAUTH_CODE>",
+>   "uuid": "<USER_UUID>"
+> }
+
+**Possible responses:**
+
+201: OK
+> ```json
+> {
+>   "uuid": "<OAUTH_UUID>",
+>   "service_name": "Github",
+>   "token": "<TOKEN>",
+>   "refresh_token": "<TOKEN>",
+>   "token_type": "<TOKEN_TYPE>",
+>   "expires_at": "<Date>"
+> }
+> ```
+
+404: Not Found
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No user found with uuid <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+# Actions
+
+***
+
+## Get all Actions
+route: _`GET {BASE_URL}/actions`_
+
+Retrieve all actions available in the system.
+
+**Possible responses:**
+
+200: OK
+> ```json
+> [
+>   {
+>    "service_name": "Github",
+>    "name": "Push on repository",
+>    "description": "trigger when a push is made on the given repository",
+>    "parameters": [
+>      {
+>        "name": "repository",
+>        "type": "string",
+>        "description": "the full name of the repository (e.g., user/repo)"
+>      }
+>    ],
+>    "trigger_types": ["webhook"]
+>    }
+> ]
+> ```
+
+---
+
+## Get Action by UUID
+route: _`GET {BASE_URL}/actions/:uuid`_
+
+Retrieve a single action by its UUID.
+
+**Possible responses:**
+
+200: OK
+> ```json
+> {
+>    "service_name": "Github",
+>    "name": "Push on repository",
+>    "description": "trigger when a push is made on the given repository",
+>    "parameters": [
+>      {
+>        "name": "repository",
+>        "type": "string",
+>        "description": "the full name of the repository (e.g., user/repo)"
+>      }
+>    ],
+>    "trigger_types": ["webhook"]
+>  }
+> ```
+
+404: Not Found
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No action found with uuid <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+
