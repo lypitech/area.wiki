@@ -1,14 +1,3 @@
-[[Home]]
- - [Overview](#overview)
- - [Installation](#installation)
- - [Usage](#usage)
- - [Team](#team)
-
-[[Stack presentation]]\
-[[Development standards]]
-
----
-
 ## Overview
 
 The goal of this project is to discover, as a whole, the software platform that you have chosen
