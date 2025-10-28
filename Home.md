@@ -1,4 +1,4 @@
-[Overview](#project)\
+[Overview](#Overview)\
 [Stack presentation](#installation)\
 [Development standards](#dev-standards)
 
