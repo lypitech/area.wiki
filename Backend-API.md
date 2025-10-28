@@ -7,7 +7,8 @@ This page describes the different endpoint of the app to communicate with the ba
 [Login](#login)\
 [Users](#users)\
 [Oauth](#oauth)\
-[Actions](#actions)
+[Actions](#actions)\
+[Areas](#areas)
 
 # Login
 
@@ -514,4 +515,145 @@ Retrieve a single action by its UUID.
 > }
 > ```
 
+# Areas
 
+***
+
+## Get All Areas
+route: _`GET {BASE_URL}/areas`_
+
+Retrieve all areas in the system.
+
+**Possible responses:**
+
+200: OK  
+> ```json
+> [
+>   {
+>     "uuid": "<UUID>",
+>     "trigger_uuid": "<TRIGGER_UUID>",
+>     "response_uuid": "<RESPONSE_UUID>",
+>     "user_uuid": "<USER_UUID>",
+>     "name": "new pull request",
+>     "description": "Sends a discord message when a new pull request is opened",
+>     "enabled": true,
+>     "disabled_until": null,
+>     "history": [
+>       {
+>         "timestamp": "2025-10-28T10:33:50.888Z",
+>         "status": "ok",
+>       },
+>       {
+>         "timestamp": "2025-10-28T10:33:50.888Z",
+>         "status": "ko",
+>         "info": "<ERROR_MESSAGE>",
+>       }
+>     ],
+>     "createdAt": "2025-10-28T10:33:50.888Z",
+>     "updatedAt": "2025-10-28T10:33:50.888Z"
+>   }
+> ]
+> ```
+
+---
+
+## Get Area by UUID
+route: _`GET {BASE_URL}/areas/:uuid`_
+
+Retrieve a single area by its UUID.
+
+**Possible responses:**
+
+200: OK  
+> ```json
+> {
+>   "uuid": "<UUID>",
+>   "trigger_uuid": "<TRIGGER_UUID>",
+>   "response_uuid": "<RESPONSE_UUID>",
+>   "user_uuid": "<USER_UUID>",
+>   "name": "Pull request to discord",
+>   "description": "Writes a message in discord when a new pull request is opened",
+>   "enabled": true,
+>   "disabled_until": null,
+>   "history": [
+>     {
+>       "timestamp": "2025-10-28T10:33:50.888Z",
+>       "status": "ok",
+>     }
+>   ],
+>   "createdAt": "2025-10-28T10:33:50.888Z",
+>   "updatedAt": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+404: Not Found  
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No area found with uuid <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+## Create a new AREA
+route: _`POST {BASE_URL}/areas/`_
+
+Create a new AREA.
+
+**expected body:**
+
+> ```json
+> {
+> 	"trigger": {
+> 		"service_name": "Github",
+> 		"name": "Pull request",
+> 		"description": "Triggers when a pull request is opened",
+>     "input": {
+> 			  "owner": "<REPOSITORY_OWNER>",
+> 				"repo": "lypitech/area",
+> 				"userId": "<USER_UUID>",
+> 				"actionId": "<ACTION_ID>",
+> 				"actionToken": "<ACTION_TOKEN>"
+> 		},
+>     "trigger_type": "webhook"
+> 	},
+> 	"response": {
+> 		"service_name": "Discord",
+>     "name": "Send message",
+>     "resource_ids": ["<CHANNEL_ID>"],
+>     "payload": "This is what i want to tell to people."
+> 	},
+> 	"user_uuid": "<USER_UUID>",
+> 	"name": "Area testing",
+> 	"description": "This is an area for tests purposes only",
+> 	"enabled": "true"
+> }
+> ```
+
+**Possible responses:**
+201: Created  
+> ```json
+> {
+>   "uuid": "<UUID>",
+>   "trigger_uuid": "<TRIGGER_UUID>",
+>   "response_uuid": "<RESPONSE_UUID>",
+>   "user_uuid": "<USER_UUID>",
+>   "name": "Area Testing",
+>   "description": "This is an area for tests purposes only",
+>   "enabled": true,
+>   "disabled_until": null,
+>   "history": [],
+>   "createdAt": "2025-10-28T10:33:50.888Z",
+>   "updatedAt": "2025-10-28T10:33:50.888Z"
+> ```
+
+400: Bad request
+> ```json
+> {
+>     "statusCode": "400",
+>     "error": "Bad Request",
+>     "message": "<ERROR_DETAILS>",
+>     "timepstamp": "<DATE>"
+> }
+> ```
