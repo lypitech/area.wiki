@@ -11,11 +11,12 @@ This page describes the different endpoint of the app to communicate with the ba
 
 ***
 
-## Register _`POST {BACKEND_URL}/user/register`_
+## Register
+route: _`POST {BACKEND_URL}/user/register`_
 
 Creates a user.
 
-### Expected body:
+**Expected body:**
 ```json
 {
   "email": "email@example.com",
@@ -24,7 +25,7 @@ Creates a user.
   "username": "John_Doe",
 }
 ```
-### Possible responses: 
+**Possible responses:**
 201: Created
 > ```json
 > {
@@ -50,10 +51,11 @@ Creates a user.
 > ```
 
 
-## Login _`POST {BACKEND_URL}/user/login`_
+## Login
+route: _`POST {BACKEND_URL}/user/login`_
 
 Log into an existing account.
-### Expected body:
+**Expected body:**
 > ```json
 > {
 >   "email": "john.doe@email.com",
@@ -61,7 +63,7 @@ Log into an existing account.
 > }
 > ```
 
-### Possible responses: 
+**Possible responses:** 
 201: Created
 > ```json
 > {
@@ -93,7 +95,8 @@ Log into an existing account.
 > }
 > ```
 
-## Refresh _`POST {BASE_URL}/user/refresh`_
+## Refresh 
+route: _`POST {BASE_URL}/user/refresh`_
 
 Exchange a valid refresh token for an **new** access token.
 ### Expected body:
@@ -103,7 +106,7 @@ Exchange a valid refresh token for an **new** access token.
 > }
 > ```
 
-### Possible responses: 
+**Possible responses:** 
 201: Created
 > ```json
 > {
@@ -124,17 +127,18 @@ Exchange a valid refresh token for an **new** access token.
 > ```
 
 
-## Refresh _`POST {BASE_URL}/user/logout`_
+## Refresh 
+route: _`POST {BASE_URL}/user/logout`_
 
 Log out.
-### Expected body:
+**Expected body:**
 > ```json
 > {
 >   "uuid": "<UUID>"
 > }
 > ```
 
-### Possible responses: 
+**Possible responses:** 
 201: Created
 > ```json
 > {
