@@ -11,10 +11,10 @@ This page describes the different endpoint of the app to communicate with the ba
 [Reactions](#reactions)\
 [Areas](#areas)
 
-# About.json
+# About.json
 route: _`GET {BACKEND_ULR}/about.json`_
 
-**response: **
+**response:**
 > ```json
 > {
 >   "client": {
