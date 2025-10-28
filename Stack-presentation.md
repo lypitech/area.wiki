@@ -1,4 +1,4 @@
-<img src="../md/assets/AREA_1024.png" width=72 alt="Logo of the application"/>
+<img src="https://github.com/lypitech/area/blob/main/md/assets/AREA_1024.png" width=72 alt="Logo of the application"/>
 
 <- [[Home]]
 
