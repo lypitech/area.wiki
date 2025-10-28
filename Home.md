@@ -1,10 +1,10 @@
 [Overview](#project)\
 [Stack presentation](#installation)\
-[Development standards](#dev-standards)
+[Development standards](/dev-standards)
 
-- [Commit convention](#dev-standards/commit-convention)
-- [Pull request convention](#dev-standards/pr-convention)
-- [Branch protection](#dev-standards/branch-protection)
+- [Commit convention](/dev-standards#commit-convention)
+- [Pull request convention](/dev-standards#pr-convention)
+- [Branch protection](/dev-standards#branch-protection)
 
 [Installation](#installation)\
 [Usage](#usage)\
