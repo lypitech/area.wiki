@@ -1,9 +1,11 @@
-[Overview](#Overview)\
-[Stack presentation](#installation)\
-[[Development standards]]\
-[Installation](#installation)\
-[Usage](#usage)\
-[Team](#team)
+[[Home]]
+ - [Overview](#overview)
+ - [Installation](#installation)
+ - [Usage](#usage)
+ - [Team](#team)
+
+[[Stack presentation]]\
+[[Development standards]]
 
 ---
 
@@ -32,6 +34,11 @@ OneDrive, X (formerly Twitter), etc).
   - **Action:** An issue is created on a Git (GitHub) repository
   - **REAction:** A message is sent on Microsoft Teams
 
+<a name="installation"></a>
+## Installation
+
+...
+
 <a name="project-features"></a>
 ## Features
 
@@ -44,5 +51,12 @@ The application will offer the following functionalities:
   - type **Action**
   - type **REAction**
 - The authenticated user composes **AREA** by interconnecting an **Action** to a **REAction**
-  previously configured *(see [Overview](#project-overview))*
+  previously configured *(see [Overview](#overview))*
 - The application triggers **AREA** automatically thanks to **hooks**
+
+<a name="team"></a>
+## Team
+
+| <img src="https://avatars.githubusercontent.com/u/123988037?v=4" width=92>                                                       | <img src="https://avatars.githubusercontent.com/u/146085057?v=4" width=92>                                                         | <img src="https://avatars.githubusercontent.com/u/146708962?v=4" width=92>                                                                      | <img src="https://avatars.githubusercontent.com/u/146066700?v=4" width=92>                                           | <img src="https://avatars.githubusercontent.com/u/146707823?v=4" width=92>                                        |
+|----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [**Lysandre BOURSETTE**](https://github.com/shuvlyy)<br/>[lysandre.boursette@epitech.eu]("mailto:lysandre.boursette@epitech.eu") | [**Pierre MARGUERIE**](https://github.com/PierreMarguerie)<br/>[pierre.marguerie@epitech.eu]("mailto:pierre.marguerie@epitech.eu") | [**Esteban BOUYAULT-YVANEZ**](https://github.com/Babouye)<br/>[esteban.bouyault-yvanez@epitech.eu]("mailto:esteban.bouyault-yvanez@epitech.eu") | [**Timéo TREGAROT**](https://github.com/timeotr)<br/>[timeo.tregarot@epitech.eu]("mailto:timeo.tregarot@epitech.eu") | [**Arthur DRAHY**](https://github.com/tuturicide)<br/>[arthur.drahy@epitech.eu]("mailto:arthur.drahy@epitech.eu") |
