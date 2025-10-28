@@ -26,6 +26,7 @@ Creates a user.
 }
 ```
 **Possible responses:**
+
 201: Created
 > ```json
 > {
@@ -55,6 +56,7 @@ Creates a user.
 route: _`POST {BACKEND_URL}/user/login`_
 
 Log into an existing account.
+
 **Expected body:**
 > ```json
 > {
@@ -63,7 +65,8 @@ Log into an existing account.
 > }
 > ```
 
-**Possible responses:** 
+**Possible responses:**
+
 201: Created
 > ```json
 > {
@@ -99,14 +102,16 @@ Log into an existing account.
 route: _`POST {BASE_URL}/user/refresh`_
 
 Exchange a valid refresh token for an **new** access token.
-### Expected body:
+
+**Expected body:**
 > ```json
 > {
 >   "refresh_token": "<JWT>"
 > }
 > ```
 
-**Possible responses:** 
+**Possible responses:**
+
 201: Created
 > ```json
 > {
@@ -127,10 +132,11 @@ Exchange a valid refresh token for an **new** access token.
 > ```
 
 
-## Refresh 
+## Log out 
 route: _`POST {BASE_URL}/user/logout`_
 
 Log out.
+
 **Expected body:**
 > ```json
 > {
@@ -138,7 +144,8 @@ Log out.
 > }
 > ```
 
-**Possible responses:** 
+**Possible responses:**
+ 
 201: Created
 > ```json
 > {
