@@ -1,1 +1,0 @@
-There will be the development standards for the area  project
