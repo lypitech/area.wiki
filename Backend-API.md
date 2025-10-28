@@ -164,11 +164,11 @@ Log out.
 > ```
 
 
-# User
+# Users
 
 ***
 
-## Get All Users
+## Get all users
 route: _`GET {BASE_URL}/users`_
 
 Retrieve all users in the system.
@@ -190,7 +190,7 @@ Retrieve all users in the system.
 
 ---
 
-## Get User by UUID
+## get a single user with uuid
 route: _`GET {BASE_URL}/users/:uuid`_
 
 Retrieve a single user by their UUID.
@@ -220,7 +220,7 @@ Retrieve a single user by their UUID.
 
 ---
 
-## Get All Areas of a User
+## Get all AREAs of a user
 route: _`GET {BASE_URL}/users/:uuid/areas`_
 
 Retrieve all areas associated with a user.
@@ -232,7 +232,7 @@ Retrieve all areas associated with a user.
 > [
 >   {
 >     "area_uuid": "<AREA_UUID>",
->     "name": "Living Room",
+>     "name": "area 51",
 >     "triggers": [],
 >     "responses": []
 >   }
@@ -251,7 +251,7 @@ Retrieve all areas associated with a user.
 
 ---
 
-## Get Area by UUID
+## Get an AREA by UUID
 route: _`GET {BASE_URL}/users/:uuid/areas/:area_uuid`_
 
 Retrieve a specific area by its UUID for a given user.
@@ -262,7 +262,7 @@ Retrieve a specific area by its UUID for a given user.
 > ```json
 > {
 >   "area_uuid": "<AREA_UUID>",
->   "name": "Living Room",
+>   "name": "Area 51",
 >   "triggers": [],
 >   "responses": []
 > }
@@ -280,7 +280,7 @@ Retrieve a specific area by its UUID for a given user.
 
 ---
 
-## Get Trigger from Area
+## Get an AREA's trigger
 route: _`GET {BASE_URL}/users/:uuid/areas/:area_uuid/trigger`_
 
 Retrieve the trigger configuration for a specific area of a user.
@@ -292,10 +292,14 @@ Retrieve the trigger configuration for a specific area of a user.
 > {
 >   "triggers": [
 >     {
->       "id": "<TRIGGER_ID>",
->       "name": "Motion Sensor Trigger",
->       "type": "motion",
->       "status": true
+>       "uuid": "<TRIGGER_UUID>",
+>       "service_name": "Github",
+>       "name": "Push on repository",
+>       "description": "Triggers when a push is made on a repository",
+>       "oauth_token": "<TOKEN>",
+>       "meta": {},
+>       "trigger_type": "webhook",
+>       "input": {},
 >     }
 >   ]
 > }
@@ -313,7 +317,7 @@ Retrieve the trigger configuration for a specific area of a user.
 
 ---
 
-## Get Response from Area
+## Get an AREA's response
 route: _`GET {BASE_URL}/users/:uuid/areas/:area_uuid/response`_
 
 Retrieve the response configuration for a specific area of a user.
@@ -325,10 +329,13 @@ Retrieve the response configuration for a specific area of a user.
 > {
 >   "responses": [
 >     {
->       "id": "<RESPONSE_ID>",
->       "name": "Turn on lights",
->       "type": "action",
->       "status": true
+>       "uuid": "<RESPONSE_UUID>",
+>       "service_name": "Discord",
+>       "name": "Send message",
+>       "description": "Sends a message to a specific channel",
+>       "oauth_token": "<TOKEN>",
+>       "resource_ids": ["<CHANNEL_ID>"],
+>       "payload": "A new event has been triggered"
 >     }
 >   ]
 > }
@@ -346,7 +353,7 @@ Retrieve the response configuration for a specific area of a user.
 
 ---
 
-## Get User by Refresh Token
+## Get a user by it's refresh token
 route: _`GET {BASE_URL}/users/getuser/:refreshtoken`_
 
 Retrieve user information based on a valid refresh token.
