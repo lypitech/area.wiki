@@ -190,7 +190,7 @@ Retrieve all users in the system.
 
 ---
 
-## get a single user with uuid
+## Get a single user with uuid
 route: _`GET {BASE_URL}/users/:uuid`_
 
 Retrieve a single user by their UUID.
