@@ -1,6 +1,6 @@
 [Overview](#project)\
 [Stack presentation](#installation)\
-[Development standards](lypitech/area/wiki/dev-standards)
+[Development standards](#dev-standards)
 
 - [Commit convention](/dev-standards#commit-convention)
 - [Pull request convention](/dev-standards#pr-convention)
