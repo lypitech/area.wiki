@@ -1,5 +1,7 @@
 <img src="../md/assets/AREA_1024.png" width=72 alt="Logo of the application"/>
 
+<- [[Home]]
+
 # DEV-500 ‒ `AREA` ‒ Stack Benchmark
 
 ## Context
