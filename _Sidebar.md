@@ -1,0 +1,7 @@
+- [[Home]]
+- Development
+  - [[Development/Standards|Standards]]
+  - [[Development/Workflow|Workflow]]
+- Deployment
+  - [[Deployment/Server|Server Setup]]
+  - [[Deployment/CI-CD|CI/CD]]
