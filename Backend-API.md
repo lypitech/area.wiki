@@ -11,7 +11,7 @@ This page describes the different endpoint of the app to communicate with the ba
 
 ***
 
-### Register _`POST {BACKEND_URL}/user/register`_
+## Register _`POST {BACKEND_URL}/user/register`_
 
 Creates a user.
 
@@ -93,7 +93,7 @@ Log into an existing account.
 > }
 > ```
 
-### Refresh _`POST {BASE_URL}/user/refresh`_
+## Refresh _`POST {BASE_URL}/user/refresh`_
 
 Exchange a valid refresh token for an **new** access token.
 ### Expected body:
@@ -124,7 +124,7 @@ Exchange a valid refresh token for an **new** access token.
 > ```
 
 
-### Refresh _`POST {BASE_URL}/user/logout`_
+## Refresh _`POST {BASE_URL}/user/logout`_
 
 Log out.
 ### Expected body:
