@@ -8,6 +8,7 @@ This page describes the different endpoint of the app to communicate with the ba
 [Users](#users)\
 [Oauth](#oauth)\
 [Actions](#actions)\
+[Reactions](#reactions)\
 [Areas](#areas)
 
 # Login
@@ -514,6 +515,63 @@ Retrieve a single action by its UUID.
 >   "timestamp": "2025-10-28T10:33:50.888Z"
 > }
 > ```
+
+# Reactions
+
+***
+
+## Get all Reactions
+route: _`GET {BASE_URL}/reactions`_
+
+Retrieve all reactions available in the system.
+
+**Possible responses:**
+
+200: OK
+> ```json
+> [
+>   {
+>     "service_name": "Discord",
+>     "name": "Send message",
+>     "description": "Send a message to the specified webhook",
+>     "schema_input": {
+>       "message": "string"
+>     }
+>   }
+> ]
+> ```
+
+---
+
+## Get Reaction by UUID
+route: _`GET {BASE_URL}/reactions/:uuid`_
+
+Retrieve a single reaction by its UUID.
+
+**Possible responses:**
+
+200: OK
+> ```json
+> {
+>   "service_name": "Discord",
+>   "name": "Send message",
+>   "description": "Send a message to the specified webhook",
+>   "schema_input": {
+>     "message": "string"
+>   }
+> }
+> ```
+
+404: Not Found
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No reaction found with uuid <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
 
 # Areas
 
