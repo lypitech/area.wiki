@@ -65,7 +65,7 @@ Si `event` n’est pas renseigné ou invalide, il sera automatiquement remplacé
 Le service GitHub utilise un **token d’accès** pour communiquer avec l’API GitHub.  
 Deux modes sont possibles :
 
-1. **Token personnel (PAT)** défini dans les variables d’environnement :+1: 
+1. **Token personnel (PAT)** défini dans les variables d’environnement :
 
 ```
 GITHUB_PAT
@@ -76,7 +76,7 @@ GH_TOKEN
 
 2. **Token OAuth GitHub** stocké en base de données pour l’utilisateur connecté.
 
-🚫 Si aucun token n’est disponible, la création du webhook échouera (`401 Unauthorized`).
+  🚫 Si aucun token n’est disponible, la création du webhook échouera (`401 Unauthorized`).
 
 
 
