@@ -80,4 +80,15 @@ GH_TOKEN
 
 
 
+---
 
+## 🔄 Création d’un Webhook
+
+Lorsqu’un **trigger GitHub** est créé, le **backend** exécute les étapes suivantes :
+
+1. 🔑 Récupère le **token GitHub** de l’utilisateur.  
+2. 📡 Envoie une requête à l’API :
+
+```
+POST https://api.github.com/repos/{owner}/{repo}/hooks
+```
