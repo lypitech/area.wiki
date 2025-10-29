@@ -46,7 +46,7 @@ Le backend crée et gère automatiquement des **webhooks GitHub**, qui envoient 
 | `event` | `string` | ❌ *(défaut : "push")* | Type d’événement GitHub à écouter. Valeurs possibles : `"push"`, `"pull_request"`, `"issues"`. |
 
 
-🧠 Si `event` n’est pas renseigné ou invalide, il sera automatiquement remplacé par `"push"`.
+Si `event` n’est pas renseigné ou invalide, il sera automatiquement remplacé par `"push"`.
 
 ---
 
