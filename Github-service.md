@@ -1,5 +1,46 @@
 ← [[Home]]
 
-# Github service
+# 🐙 GitHub Service
 
-This page describes the usage of the github service. This page gives informations about where and how to find the necessary information needed by the service to work and how to create the response and trigger elements.
+Cette page décrit l’utilisation du **service GitHub** dans l’application.  
+Elle explique **où trouver les informations nécessaires** pour le faire fonctionner, et **comment créer les éléments de type _trigger_** liés à ce service.
+
+---
+
+## ⚙️ Présentation générale
+
+Le **service GitHub** permet de connecter un dépôt GitHub à la plateforme pour déclencher des automatisations (Areas) lors d’événements comme :
+
+- un **push** sur une branche  
+- la création ou mise à jour d’une **Pull Request**  
+- la création ou fermeture d’une **Issue**
+
+Le backend crée et gère automatiquement des **webhooks GitHub**, qui envoient les événements à la plateforme.
+
+---
+
+## 🧩 Structure d’un Trigger GitHub
+
+### Exemple
+
+```json
+{
+  "service_name": "github",
+  "name": "github_pull_request",
+  "description": "Trigger on a pull_request event",
+  "trigger_type": "webhook",
+  "input": {
+    "owner": "Timeotr",
+    "repo": "testarea",
+    "event": "pull_request"
+  }
+}
+
+
+### Champs d’entrée
+
+| Champ | Type | Obligatoire | Description |
+|-------|------|--------------|--------------|
+| `owner` | `string` | ✅ | Nom du propriétaire du dépôt (utilisateur ou organisation GitHub). |
+| `repo` | `string` | ✅ | Nom du dépôt GitHub. |
+| `event` | `string` | ❌ *(défaut : "push")* | Type d’événement GitHub à écouter. Valeurs possibles : `"push"`, `"pull_request"`, `"issues"`. |
