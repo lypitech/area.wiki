@@ -58,6 +58,7 @@ Si `event` n’est pas renseigné ou invalide, il sera automatiquement remplacé
 | `pull_request` | Déclenché lors de la création, mise à jour ou fermeture d’une *Pull Request*. |
 | `issues` | Déclenché lors de la création, fermeture ou modification d’une *Issue*. |
 
+---
 
 ### 🔐 Authentification
 
