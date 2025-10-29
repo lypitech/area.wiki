@@ -12,7 +12,7 @@ This page describes the different endpoint of the app to communicate with the ba
 [Areas](#areas)
 
 # About.json
-route: _`GET {BACKEND_ULR}/about.json`_
+route: _`GET {BACKEND_URL}/about.json`_
 
 **response:**
 > ```json
