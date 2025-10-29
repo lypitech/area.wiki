@@ -58,3 +58,24 @@ Si `event` n’est pas renseigné ou invalide, il sera automatiquement remplacé
 | `pull_request` | Déclenché lors de la création, mise à jour ou fermeture d’une *Pull Request*. |
 | `issues` | Déclenché lors de la création, fermeture ou modification d’une *Issue*. |
 
+
+### 🔐 Authentification
+
+Le service GitHub utilise un **token d’accès** pour communiquer avec l’API GitHub.  
+Deux modes sont possibles :
+
+1. **Token personnel (PAT)** défini dans les variables d’environnement :
+
+GITHUB_PAT
+GITHUB_PERSONAL_ACCESS_TOKEN
+GITHUB_TOKEN
+GH_TOKEN
+
+
+2. **Token OAuth GitHub** stocké en base de données pour l’utilisateur connecté.
+
+🚫 Si aucun token n’est disponible, la création du webhook échouera (`401 Unauthorized`).
+
+
+
+
