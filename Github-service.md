@@ -44,3 +44,17 @@ Le backend crée et gère automatiquement des **webhooks GitHub**, qui envoient 
 | `owner` | `string` | ✅ | Nom du propriétaire du dépôt (utilisateur ou organisation GitHub). |
 | `repo` | `string` | ✅ | Nom du dépôt GitHub. |
 | `event` | `string` | ❌ *(défaut : "push")* | Type d’événement GitHub à écouter. Valeurs possibles : `"push"`, `"pull_request"`, `"issues"`. |
+
+
+🧠 Si `event` n’est pas renseigné ou invalide, il sera automatiquement remplacé par `"push"`.
+
+---
+
+### 🧠 Événements supportés
+
+| Événement | Description |
+|------------|--------------|
+| `push` | Déclenché lors d’un *push* sur le dépôt. |
+| `pull_request` | Déclenché lors de la création, mise à jour ou fermeture d’une *Pull Request*. |
+| `issues` | Déclenché lors de la création, fermeture ou modification d’une *Issue*. |
+
