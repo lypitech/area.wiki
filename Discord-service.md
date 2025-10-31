@@ -16,7 +16,7 @@ If needed, refer to other sections about where to find the needed parameters.
 ### Send message
 
 To create a `Send message` response, you will need to specify the `channel_id`.\
-The app will make sure it have the permission to write a message and return a 400: Bad request if not.\
+The app will make sure it have the permission to write a message and return a 400: Bad request if not.
 
 Here's the correct payload to send:
 ```json
@@ -34,7 +34,7 @@ Here's the correct payload to send:
 ### Add role
 
 To create a `Add role` response, you will need to specify the `guild_id`, `user_id`, `role_id`.\
-The app will make sure it have the permission to manage permissions and return a 400: Bad request if not.\
+The app will make sure it have the permission to manage permissions and return a 400: Bad request if not.
 
 Here's the correct payload to send:
 ```json
@@ -49,6 +49,28 @@ Here's the correct payload to send:
 }
 ```
 ---
+
+# Triggers
+
+### New message
+
+To create a `New message` trigger you will need to specify the `guild_id` and optionally the `channel_id`.
+
+Here's the minimum payload to send:
+```json
+{
+    "service_name": "Discord",
+    "name": "New message",
+    "input": {
+        "guild_id": "1348369551691350188",
+        "channel_id": "1425012368408051774"
+    },
+    "trigger_type": "webhook"
+}
+```
+You can add a string
+---
+
 # Guild ID
 
 In order to create a `Discord response`, the Application may need a `guild_id`.
