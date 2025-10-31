@@ -62,13 +62,36 @@ Here's the minimum payload to send:
     "service_name": "Discord",
     "name": "New message",
     "input": {
-        "guild_id": "1348369551691350188",
-        "channel_id": "1425012368408051774"
+        "guild_id": "<GUILD_ID>",
+        "channel_id": "<CHANNEL_ID>"
     },
     "trigger_type": "webhook"
 }
 ```
-You can add a string
+You can add a description.
+
+---
+
+### New reaction
+
+To create a `New reaction` trigger you will need to specify the `guild_id`, optionally the `channel_id` and optionally the `message_id`.
+Note that if you want to specify the `message_id`, **you will need** to specify `channel_id`.
+
+Here's the minimum payload to send:
+```json
+{
+    "service_name": "Discord",
+    "name": "New message",
+    "input": {
+        "guild_id": "<GUILD_ID>",
+        "channel_id": "<CHANNEL_ID>",
+        "message_id": "<MESSAGE_ID>"
+    },
+    "trigger_type": "webhook"
+}
+```
+You can add a description.
+
 ---
 
 # Guild ID
@@ -139,3 +162,22 @@ To find your `role_id`, go on the guild(server) you want to use the channel of, 
 else, right click the role you want, then `Copy role id`.
 
 **It is the only way to find it.**
+
+---
+
+# Message ID
+
+In order to create a `Discord response`, the Application may need a `message_id`
+
+## On PC
+
+To find your `message_id`, go to the message you want, then right click on the message, then `Copy role id`.
+
+**If you don't want to enable the discord developer mode**, another way of finding out this id is by right clicking the message you want, then `copy link`, the link will look like this: `https://discord.com/channels/1348369551691350188/1425012368408051774/1433747005087420436`. The `channel_id` is the last set of number.
+
+
+## On a phone:
+
+To find the `message_id`, go to the message you want, then press it until a submenu pops up. Then click on `Copy message id`.
+
+**If you don't want to enable the discord developer mode**, another way of finding out this id is by pressing message you want, then `copy link`, the link will look like this: `https://discord.com/channels/1348369551691350188/1425012368408051774/1433747005087420436`. The `channel_id` is the last set of number.
