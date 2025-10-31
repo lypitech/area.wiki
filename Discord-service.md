@@ -8,15 +8,6 @@ For starters, add the app to your server using [this url.](https://discord.com/o
 
 During this documentation page, the word `Guild` will be used instead `Server` to comply with [Discord Documentation](https://discord.com/developers/docs/reference).
 
-[Responses](#responses)
-- [Send message](#send-message)
-- [Add role](#add-role)
-
-[Guild_id](#guild-ID)\
-[User_id](#user-id)\
-[Channel_id](#channel-id)\
-[Role_id](#role-id)
-
 # Responses
 
 This section will explain how to create the different response object for the Discord service.
@@ -32,7 +23,9 @@ Here's the correct payload to send:
 {
     "service_name": "Discord", // case sensitive
     "name": "Send message", // case sensitive
-    "resource_ids": ["<CHANNEL_ID>"],
+    "resource_ids": {
+        "channel_id": "<CHANNEL_ID>"
+     },
     "payload": "This is what i want to tell the world."
 }
 ```
@@ -48,11 +41,11 @@ Here's the correct payload to send:
 {
     "service_name": "Discord",
     "name": "Add role",
-    "resource_ids": [
-        "<GUILD_ID>",
-        "<USER_ID>",
-        "<ROLE_ID>"
-    ]
+    "resource_ids": {
+        "guild_id": "<GUILD_ID>",
+        "user_id": "<USER_ID>",
+        "role_id": "<ROLE_ID>"
+    }
 }
 ```
 ---
