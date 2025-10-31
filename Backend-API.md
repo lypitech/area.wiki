@@ -2,14 +2,7 @@
 
 # Backend API
 
-This page describes the different endpoint of the app to communicate with the backend
-
-[Login](#login)\
-[Users](#users)\
-[Oauth](#oauth)\
-[Actions](#actions)\
-[Reactions](#reactions)\
-[Areas](#areas)
+This page describes the different endpoint of the app to communicate with the backend.
 
 # About.json
 route: _`GET {BACKEND_URL}/about.json`_
@@ -276,10 +269,17 @@ Retrieve all areas associated with a user.
 > ```json
 > [
 >   {
->     "area_uuid": "<AREA_UUID>",
->     "name": "area 51",
->     "triggers": [],
->     "responses": []
+> 	"trigger_uuid": "<TRIGGER_UUID>",
+> 	"response_uuid": "<RESPONSE_UUID>",
+> 	"user_uuid": "<USER_UUID>",
+> 	"name": "Area testing",
+> 	"description": "This is an area for tests purposes only",
+> 	"enabled": true,
+> 	"disabled_until": null,
+> 	"history": [],
+> 	"uuid": "<UUID>",
+> 	"createdAt": "<TIMESTAMP>",
+> 	"updatedAt": "<TIMESTAMP>"
 >   }
 > ]
 > ```
@@ -306,10 +306,17 @@ Retrieve a specific area by its UUID for a given user.
 200: OK
 > ```json
 > {
->   "area_uuid": "<AREA_UUID>",
->   "name": "Area 51",
->   "triggers": [],
->   "responses": []
+> 	"trigger_uuid": "<TRIGGER_UUID>",
+> 	"response_uuid": "<RESPONSE_UUID>",
+> 	"user_uuid": "<USER_UUID>",
+> 	"name": "Area testing",
+> 	"description": "This is an area for tests purposes only",
+> 	"enabled": true,
+> 	"disabled_until": null,
+> 	"history": [],
+> 	"uuid": "<UUID>",
+> 	"createdAt": "<TIMESTAMP>",
+> 	"updatedAt": "<TIMESTAMP>"
 > }
 > ```
 
@@ -335,18 +342,18 @@ Retrieve the trigger configuration for a specific area of a user.
 200: OK
 > ```json
 > {
->   "triggers": [
->     {
->       "uuid": "<TRIGGER_UUID>",
->       "service_name": "Github",
->       "name": "Push on repository",
->       "description": "Triggers when a push is made on a repository",
->       "oauth_token": "<TOKEN>",
->       "meta": {},
->       "trigger_type": "webhook",
->       "input": {},
->     }
->   ]
+>     "uuid": "<TRIGGER_UUID>",
+>     "service_name": "Github",
+>     "name": "Push on repository",
+>     "description": "Triggers when a push is made on a repository",
+>     "oauth_token": "<TOKEN>",
+>     "meta": {},
+>     "trigger_type": "webhook",
+>     "input": {
+>         "owner": "<REPO_OWNER>",
+>         "repo": "<REPO_NAME>",
+>         "event": "push",
+>     },
 > }
 > ```
 
@@ -372,17 +379,15 @@ Retrieve the response configuration for a specific area of a user.
 200: OK
 > ```json
 > {
->   "responses": [
->     {
->       "uuid": "<RESPONSE_UUID>",
->       "service_name": "Discord",
->       "name": "Send message",
->       "description": "Sends a message to a specific channel",
->       "oauth_token": "<TOKEN>",
->       "resource_ids": ["<CHANNEL_ID>"],
->       "payload": "A new event has been triggered"
->     }
->   ]
+>     "uuid": "<RESPONSE_UUID>",
+>     "service_name": "Discord",
+>     "name": "Send message",
+>     "description": "Sends a message to a specific channel",
+>     "oauth_token": "<TOKEN>",
+>     "resource_ids": {
+>         "channel_id": "<CHANNEL_ID>"
+>     },
+>     "payload": "A new event has been triggered"
 > }
 > ```
 
