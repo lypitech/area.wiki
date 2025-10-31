@@ -126,13 +126,7 @@ When GitHub sends an event to the webhook, the backend receives and forwards it 
 
 ```json
 {
-  "service": "github",
-  "event": "push",
-  "repository": "my-repo",
-  "owner": "my-username",
-  "raw": { ...GitHub original payload... },
-  "trigger_uuid": "123e4567-e89b-12d3-a456-426614174000",
-  "trigger_name": "github_push"
+TODO
 }
 ```
 
@@ -172,16 +166,7 @@ Activated when:
 Example API call to create a GitHub trigger from the frontend:
 
 ```typescript
-await api.post('/trigger', {
-  service_name: 'github',
-  trigger_type: 'webhook',
-  name: 'github_push',
-  input: {
-    owner: 'my-username',
-    repo: 'my-repo',
-    event: 'push'
-  }
-});
+TODO
 ```
 
 ---
