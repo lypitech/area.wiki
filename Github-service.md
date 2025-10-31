@@ -170,27 +170,3 @@ TODO
 ```
 
 ---
-
-## 🧭 Notes for Developers
-
-- The service automatically handles event normalization and error fallback.  
-- The `actionToken` (webhook secret) is used to validate the authenticity of webhook calls.  
-- If the webhook configuration fails, check the following:
-  - The GitHub token has `admin:repo_hook` permission.  
-  - The repository is accessible by the authenticated user.  
-  - The `BASE_URL` environment variable is correctly set.
-
----
-
-## 🧾 Example Troubleshooting Log (Debug Mode)
-
-```
-[configureWebhook] Input :: owner=my-user repo=my-repo userId=abcd****1234 actionId=efgh****5678 event=push
-[configureWebhook] Callback URL = https://my-app.com/hooks/github/efgh****5678
-[configureWebhook] Success :: hookId=123456789 status=201
-```
-
----
-
-*Last updated: 2025-10-29*  
-*Maintainer: Backend Integration Team*
