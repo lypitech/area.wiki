@@ -995,10 +995,12 @@ Create a new AREA.
 > 	    "trigger_type": "webhook"
 > 	},
 > 	"response": {
-> 		"service_name": "Discord",
->     "name": "Send message",
->     "resource_ids": ["<CHANNEL_ID>"],
->     "payload": "<MESSAGE>"
+>           "service_name": "Discord",
+>           "name": "Send message",
+>           "resource_ids": {
+>               "channel_id": "<CHANNEL_ID>"
+>           },
+>           "payload": "<MESSAGE>"
 > 	},
 > 	"user_uuid": "<USER_UUID>",
 > 	"name": "Area testing",
