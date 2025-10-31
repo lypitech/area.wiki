@@ -60,7 +60,7 @@ Creates a user.
   "email": "email@example.com",
   "password": "MyStrongPa$$w0rd",
   "nickname": "John",
-  "username": "John_Doe",
+  "username": "John_Doe"
 }
 ```
 **Possible responses:**
@@ -99,7 +99,7 @@ Log into an existing account.
 > ```json
 > {
 >   "email": "john.doe@email.com",
->   "password": "Password",
+>   "password": "Password"
 > }
 > ```
 
@@ -139,7 +139,7 @@ Log into an existing account.
 ## Refresh 
 route: _`POST {BASE_URL}/user/refresh`_
 
-Exchange a valid refresh token for an **new** access token.
+Exchange a valid refresh token for a **new** access token.
 
 **Expected body:**
 > ```json
@@ -352,8 +352,8 @@ Retrieve the trigger configuration for a specific area of a user.
 >     "input": {
 >         "owner": "<REPO_OWNER>",
 >         "repo": "<REPO_NAME>",
->         "event": "push",
->     },
+>         "event": "push"
+>     }
 > }
 > ```
 
@@ -403,7 +403,7 @@ Retrieve the response configuration for a specific area of a user.
 
 ---
 
-## Get a user by it's refresh token
+## Get a user by its refresh token
 route: _`GET {BASE_URL}/users/getuser/:refreshtoken`_
 
 Retrieve user information based on a valid refresh token.
@@ -457,7 +457,25 @@ Delete a user by their UUID.
 > }
 > ```
 
+## Modify User
+route: _`PATCH {BASE_URL}/users/uuid`_
+
+**expected_body:**
+>```json
+>{
+>	  
+>	"nickname": "new Nickname",
+>	"username": "new Username",
+>	"profilePicture": "New pfp"  
+>}
+>```
+
+**response:**
+200: OK
+
 # Oauth
+
+***
 
 ## GitHub OAuth
 route: _`POST {BASE_URL}/oauth/github`_
@@ -502,6 +520,8 @@ Authenticate a user using GitHub OAuth and exchange the OAuth code for an access
 ## Get all Actions
 route: _`GET {BASE_URL}/actions`_
 
+**Important**: One of the parameter can mention a field `content`. If a parameter is mentionning this, it means that when creating the associated trigger, in the `input` field, the element `input.name` must be the same as the value in the `content` field.
+
 Retrieve all actions available in the system.
 
 **Possible responses:**
@@ -509,19 +529,29 @@ Retrieve all actions available in the system.
 200: OK
 > ```json
 > [
->   {
->    "service_name": "Github",
->    "name": "Push on repository",
->    "description": "trigger when a push is made on the given repository",
->    "parameters": [
->      {
->        "name": "repository",
->        "type": "string",
->        "description": "the full name of the repository (e.g., user/repo)"
->      }
->    ],
->    "trigger_types": ["webhook"]
->    }
+>	{
+>		"uuid": "<UUID>"
+>		"name": "New message",
+>		"service_name": "Discord",
+>		"description": "triggers when a new message is posted in the specified server",
+>		"parameters": [
+>			{
+>				"name": "guild_id",
+>				"type": "string",
+>				"description": "The id of the server to watch"
+>			},
+>			{
+>				"name": "channel_id",
+>				"type": "string",
+>				"description": "The id of the channel to watch (optional)"
+>			}
+>		],
+>		"trigger_types": [
+>			"webhook"
+>		],
+>		"createdAt": "2025-10-30T22:23:28.354Z",
+>		"updatedAt": "2025-10-31T16:16:45.316Z",
+>	},
 > ]
 > ```
 
@@ -537,18 +567,32 @@ Retrieve a single action by its UUID.
 200: OK
 > ```json
 > {
->    "service_name": "Github",
->    "name": "Push on repository",
->    "description": "trigger when a push is made on the given repository",
->    "parameters": [
->      {
->        "name": "repository",
->        "type": "string",
->        "description": "the full name of the repository (e.g., user/repo)"
->      }
->    ],
->    "trigger_types": ["webhook"]
->  }
+>   "uuid": "<UUID>"
+>   "name": "Push on repository",
+>   "service_name": "Github",
+>   "description": "trigger when a push is made on the given repository",
+>   "parameters": [
+>     {
+>       "name": "owner",
+>       "type": "string",
+>       "description": "The owner of the repository"
+>     },
+>     {
+>       "name": "repo",
+>       "type": "string",
+>       "description": "The full repository name (e.g., user/repo)"
+>     },
+>     {
+>       "name": "event",
+>       "content": "push"
+>     }
+>   ],
+>   "trigger_types": [
+>     "webhook"
+>   ],
+>   "createdAt": "2025-10-30T22:23:28.359Z",
+>   "updatedAt": "2025-10-31T16:16:45.320Z",
+> }
 > ```
 
 404: Not Found
@@ -570,19 +614,27 @@ route: _`GET {BASE_URL}/reactions`_
 
 Retrieve all reactions available in the system.
 
+**important**: If a reaction mentions the field `requires_payload`, it means that when creating the associated `response` the fields `payload` is required.
+
 **Possible responses:**
 
 200: OK
 > ```json
 > [
->   {
->     "service_name": "Discord",
->     "name": "Send message",
->     "description": "Send a message to the specified webhook",
->     "schema_input": {
->       "message": "string"
->     }
->   }
+> 	{
+> 	  "name": "Send message",
+> 	  "service_name": "Discord",
+> 	  "description": "Send a message to the specified channel",
+> 	  "parameters": [
+> 	    {
+> 	      "name": "channel_id",
+> 	      "type": "string",
+> 	      "description": "The id of the discord channel to send a message to."
+> 	    }
+> 	  ],
+> 	  "uuid": "c6ddc606-c1cc-4001-88e3-beb4bbafdd8c",
+> 	  "requires_payload": true
+> 	}
 > ]
 > ```
 
@@ -598,12 +650,18 @@ Retrieve a single reaction by its UUID.
 200: OK
 > ```json
 > {
->   "service_name": "Discord",
 >   "name": "Send message",
->   "description": "Send a message to the specified webhook",
->   "schema_input": {
->     "message": "string"
->   }
+>   "service_name": "Discord",
+>   "description": "Send a message to the specified channel",
+>   "parameters": [
+> 	{
+> 	  "name": "channel_id",
+> 	  "type": "string",
+> 	  "description": "The id of the discord channel to send a message to."
+> 	}
+>   ],
+>   "uuid": "<UUID>",
+>   "requires_payload": true
 > }
 > ```
 
@@ -617,6 +675,223 @@ Retrieve a single reaction by its UUID.
 > }
 > ```
 
+# Services
+
+***
+
+## Get all Services
+route: _`GET {BASE_URL}/services`_
+
+**response**:
+200: OK
+> ```json
+>[
+> 	{
+> 	  "name": "Discord",
+> 	  "actions": [
+> 	    {
+> 	      "uuid": "<UUID>",
+> 	      "name": "New message",
+> 	      "description": "triggers when a new message is posted in the specified server",
+> 	      "parameters": [
+> 	        {
+> 	          "name": "guild_id",
+> 	          "type": "string",
+> 	          "description": "The id of the server to watch"
+> 	        },
+> 	        {
+> 	          "name": "channel_id",
+> 	          "type": "string",
+> 	          "description": "The id of the channel to watch (optional)"
+> 	        }
+> 	      ],
+> 	      "trigger_types": [
+> 	        "webhook"
+> 	      ]
+> 	    },
+> 	    {
+> 	      "uuid": "<UUID>",
+> 	      "name": "New reaction",
+> 	      "parameters": [
+> 	        {
+> 	          "name": "guild_id",
+> 	          "type": "string",
+> 	          "description": "The id of the Server to watch"
+> 	        },
+> 	        {
+> 	          "name": "channel_id",
+> 	          "type": "string",
+> 	          "description": "The id of the channel to watch (optional)"
+> 	        },
+> 	        {
+> 	          "name": "message_id",
+> 	          "type": "string",
+> 	          "description": "The id of the message to watch(optional)"
+> 	        }
+> 	      ],
+> 	      "description": "triggers when a new reaction is added on a server",
+> 	      "trigger_types": [
+> 	        "webhook"
+> 	      ]
+> 	    }
+> 	  ],
+> 	  "endpoints": {
+> 	    "app": "https://discord.com/oauth2/authorize?client_id=1424797683578834994"
+> 	  },
+> 	  "icon": "<BASE_64_ICON>",
+> 	  "reactions": [
+> 	    {
+> 	      "uuid": "<UUID>",
+> 	      "name": "Send message",
+> 	      "requires_payload": true,
+> 	      "parameters": [
+> 	        {
+> 	          "name": "channel_id",
+> 	          "type": "string",
+> 	          "description": "The id of the discord channel to send a message to."
+> 	        }
+> 	      ],
+> 	      "description": "Send a message to the specified channel"
+> 	    },
+> 	    {
+> 	      "uuid": "<UUID>",
+> 	      "name": "Add role",
+> 	      "requires_payload": null,
+> 	      "parameters": [
+> 	        {
+> 	          "name": "guild_id",
+> 	          "type": "string",
+> 	          "description": "The id of the Server to watch"
+> 	        },
+> 	        {
+> 	          "name": "user_id",
+> 	          "type": "string",
+> 	          "description": "The id of the user to add the role to"
+> 	        },
+> 	        {
+> 	          "name": "role_id",
+> 	          "type": "string",
+> 	          "description": "The id of the role to add"
+> 	        }
+> 	      ],
+> 	      "description": "Adds the specified role to the specified user"
+> 	    }
+> 	  ],
+> 	  "uuid": "<UUID>"
+> 	}
+>]
+> ```
+
+## Get a Services by its uuid
+route: _`GET {BASE_URL}/services/:uuid`_
+
+**possible responses**:
+200: OK
+> ```json
+> {
+>   "name": "Discord",
+>   "actions": [
+> 	{
+> 	  "uuid": "<UUID>",
+> 	  "name": "New message",
+> 	  "description": "triggers when a new message is posted in the specified server",
+> 	  "parameters": [
+> 		{
+> 		  "name": "guild_id",
+> 		  "type": "string",
+> 		  "description": "The id of the server to watch"
+> 		},
+> 		{
+> 		  "name": "channel_id",
+> 		  "type": "string",
+> 		  "description": "The id of the channel to watch (optional)"
+> 		}
+> 	  ],
+> 	  "trigger_types": [
+> 		"webhook"
+> 	  ]
+> 	},
+> 	{
+> 	  "uuid": "<UUID>",
+> 	  "name": "New reaction",
+> 	  "parameters": [
+> 		{
+> 		  "name": "guild_id",
+> 		  "type": "string",
+> 		  "description": "The id of the Server to watch"
+> 		},
+> 		{
+> 		  "name": "channel_id",
+> 		  "type": "string",
+> 		  "description": "The id of the channel to watch (optional)"
+> 		},
+> 		{
+> 		  "name": "message_id",
+> 		  "type": "string",
+> 		  "description": "The id of the message to watch(optional)"
+> 		}
+> 	  ],
+> 	  "description": "triggers when a new reaction is added on a server",
+> 	  "trigger_types": [
+> 		"webhook"
+> 	  ]
+> 	}
+>   ],
+>   "endpoints": {
+> 	"app": "https://discord.com/oauth2/authorize?client_id=1424797683578834994"
+>   },
+>   "icon": "<BASE_64_ICON>",
+>   "reactions": [
+> 	{
+> 	  "uuid": "<UUID>",
+> 	  "name": "Send message",
+> 	  "requires_payload": true,
+> 	  "parameters": [
+> 		{
+> 		  "name": "channel_id",
+> 		  "type": "string",
+> 		  "description": "The id of the discord channel to send a message to."
+> 		}
+> 	  ],
+> 	  "description": "Send a message to the specified channel"
+> 	},
+> 	{
+> 	  "uuid": "<UUID>",
+> 	  "name": "Add role",
+> 	  "requires_payload": null,
+> 	  "parameters": [
+> 		{
+> 		  "name": "guild_id",
+> 		  "type": "string",
+> 		  "description": "The id of the Server to watch"
+> 		},
+> 		{
+> 		  "name": "user_id",
+> 		  "type": "string",
+> 		  "description": "The id of the user to add the role to"
+> 		},
+> 		{
+> 		  "name": "role_id",
+> 		  "type": "string",
+> 		  "description": "The id of the role to add"
+> 		}
+> 	  ],
+> 	  "description": "Adds the specified role to the specified user"
+> 	}
+>   ],
+>   "uuid": "<UUID>"
+> }
+> ```
+
+404: Not Found
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No service found with uuid <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
 
 # Areas
 
@@ -644,12 +919,12 @@ Retrieve all areas in the system.
 >     "history": [
 >       {
 >         "timestamp": "2025-10-28T10:33:50.888Z",
->         "status": "ok",
+>         "status": "ok"
 >       },
 >       {
 >         "timestamp": "2025-10-28T10:33:50.888Z",
 >         "status": "ko",
->         "info": "<ERROR_MESSAGE>",
+>         "info": "<ERROR_MESSAGE>"
 >       }
 >     ],
 >     "createdAt": "2025-10-28T10:33:50.888Z",
@@ -681,7 +956,7 @@ Retrieve a single area by its UUID.
 >   "history": [
 >     {
 >       "timestamp": "2025-10-28T10:33:50.888Z",
->       "status": "ok",
+>       "status": "ok"
 >     }
 >   ],
 >   "createdAt": "2025-10-28T10:33:50.888Z",
@@ -712,20 +987,18 @@ Create a new AREA.
 > 		"service_name": "Github",
 > 		"name": "Pull request",
 > 		"description": "Triggers when a pull request is opened",
->     "input": {
-> 			  "owner": "<REPOSITORY_OWNER>",
-> 				"repo": "lypitech/area",
-> 				"userId": "<USER_UUID>",
-> 				"actionId": "<ACTION_ID>",
-> 				"actionToken": "<ACTION_TOKEN>"
+> 	    "input": {
+> 				"owner": "<REPOSITORY_OWNER>",
+> 				"repo": "<REPOSITORY_NAME>",
+> 				"event": "pull_request"
 > 		},
->     "trigger_type": "webhook"
+> 	    "trigger_type": "webhook"
 > 	},
 > 	"response": {
 > 		"service_name": "Discord",
 >     "name": "Send message",
 >     "resource_ids": ["<CHANNEL_ID>"],
->     "payload": "This is what i want to tell to people."
+>     "payload": "<MESSAGE>"
 > 	},
 > 	"user_uuid": "<USER_UUID>",
 > 	"name": "Area testing",
@@ -749,6 +1022,7 @@ Create a new AREA.
 >   "history": [],
 >   "createdAt": "2025-10-28T10:33:50.888Z",
 >   "updatedAt": "2025-10-28T10:33:50.888Z"
+> }
 > ```
 
 400: Bad request
@@ -757,6 +1031,6 @@ Create a new AREA.
 >     "statusCode": "400",
 >     "error": "Bad Request",
 >     "message": "<ERROR_DETAILS>",
->     "timepstamp": "<DATE>"
+>     "timestamp": "<DATE>"
 > }
 > ```
