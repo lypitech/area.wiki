@@ -156,7 +156,7 @@ To find the `channel_id`, press the guild's image until a little window pops up,
 
 In order to create a `Discord response`, the Application may need a `role_id`
 
-## On PC
+## On PC:
 
 To find your `role_id`, go on the guild(server) you want to use the channel of, then right click on the guild's image, hover on `Server settings`, a menu will pop up. Then left click on `Roles`. If there is no `Server settings` buttons, then you may not have the necessary rights on this server.
 else, right click the role you want, then `Copy role id`.
@@ -169,7 +169,7 @@ else, right click the role you want, then `Copy role id`.
 
 In order to create a `Discord response`, the Application may need a `message_id`
 
-## On PC
+## On PC:
 
 To find your `message_id`, go to the message you want, then right click on the message, then `Copy role id`.
 
