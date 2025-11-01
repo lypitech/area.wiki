@@ -57,6 +57,7 @@ Creates a new user with the service infos.
 > ```json
 > {
 >     "code": "<OAUTH_CODE>"
+>     "front": true // true if from frontend, false if from mobile
 > }
 > ```
 
@@ -98,6 +99,7 @@ Connects to a user previously connected with the service.
 > ```json
 > {
 >     "code": "<OAUTH_CODE>"
+>     "front": true // true if from frontend, false if from mobile
 > }
 > ```
 
@@ -565,6 +567,7 @@ Authenticate a user using GitHub OAuth and exchange the OAuth code for an access
 > {
 >   "code": "<GITHUB_OAUTH_CODE>",
 >   "uuid": "<USER_UUID>"
+>   "front": true // true if from frontend, false if from mobile
 > }
 
 **Possible responses:**
