@@ -44,6 +44,84 @@ route: _`GET {BACKEND_URL}/about.json`_
 > }
 > ```
 
+# Oauth Login
+
+*** 
+
+## Register
+route: _`POST {BACKEND_URL}/user/register/:service`_
+
+Creates a new user with the service infos.
+
+**expected body:**
+> ```json
+> {
+>     "code": "<OAUTH_CODE>"
+> }
+> ```
+
+**possible responses:**
+
+201: Created
+>```json
+> {
+>  "uuid": "<UUID>",
+>  "nickname": "SERVICE_NAME",
+>  "username": "SERVICE_USERNAME",
+>  "email": "<SERVICE_EMAIL>",
+>  "profilePicture": "<PROFILE_PICTURE>",
+>  "oauth_uuids": [
+> 	   {
+> 	     "service_name": "<NAME_OF_THE_SERVICE>",
+> 	     "token_uuid": "<TOKEN_UUID>"
+> 	   }
+>    ]
+> }
+>```
+
+400: Bad request
+> ```json
+> {
+>   "statusCode": 400,
+>   "error": "Bad Request",
+>   "message": "<THE_ERROR>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+## Login
+route: _`POST {BACKEND_URL}/user/login/:service`_
+
+Connects to a user previously connected with the service.
+
+**expected body:**
+> ```json
+> {
+>     "code": "<OAUTH_CODE>"
+> }
+> ```
+
+**possible responses:**
+
+201: Created
+>```json
+> {
+>   "uuid": "<UUID>",
+>   "access_token": "<ACCESS_TOKEN>",
+>   "refresh_token": "<REFRESH_TOKEN>"
+> }
+>```
+
+400: Bad request
+> ```json
+> {
+>   "statusCode": 400,
+>   "error": "Bad Request",
+>   "message": "<THE_ERROR>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
 # Login
 
 
