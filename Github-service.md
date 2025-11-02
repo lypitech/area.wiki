@@ -147,4 +147,3 @@ Tokens and secrets are automatically masked in logs to prevent sensitive data ex
 | **Debug variable** | `GITHUB_DEBUG=true` |
 
 ---
-*End of document.*
