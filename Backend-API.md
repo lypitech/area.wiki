@@ -309,7 +309,14 @@ Retrieve all users in the system.
 >     "email": "john@example.com",
 >     "username": "john_doe",
 >     "nickname": "John",
->     "profilePicture": ""
+>     "profilePicture": "",
+>     "refreshToken": "<HASHED_REFRESH>"
+>     "oauth_uuids": [
+>         {
+>             "service_name": "twitch",
+>             "token_uuid": "<TOKEN_UUID>"
+>         }
+>     ]
 >   }
 > ]
 > ```
@@ -330,7 +337,14 @@ Retrieve a single user by their UUID.
 >   "email": "john@example.com",
 >   "username": "john_doe",
 >   "nickname": "John",
->   "profilePicture": ""
+>   "profilePicture": "",
+>   "refreshToken": "<HASHED_REFRESH>"
+>   "oauth_uuids": [
+>       {
+>           "service_name": "twitch",
+>           "token_uuid": "<TOKEN_UUID>"
+>       }
+>    ]
 > }
 > ```
 
