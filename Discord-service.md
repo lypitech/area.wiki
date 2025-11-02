@@ -92,6 +92,141 @@ Here's the minimum payload to send:
 ```
 You can add a description.
 
+### Message update
+
+Triggers when a message is edited in a server.  
+Required parameters: `guild_id`, optional `channel_id` and `message_id`.
+>```json
+>{
+>    "service_name": "Discord",
+>    "name": "Message Update",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "channel_id": "<CHANNEL_ID>",
+>        "message_id": "<MESSAGE_ID>"
+>    },
+>    "trigger_type": "webhook"
+>}
+>```
+You can add a description.
+
+### Message delete
+
+Triggers when a message is deleted in a server.  
+Required parameters: `guild_id`, optional `channel_id` and `message_id`.
+
+>```json
+>{
+>    "service_name": "Discord",
+>    "name": "Message Delete",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "channel_id": "<CHANNEL_ID>",
+>        "message_id": "<MESSAGE_ID>"
+>    },
+>    "trigger_type": "webhook"
+>}
+>```
+
+### Message delete bulk
+
+Triggers when multiple messages are deleted at once.  
+Required parameters: `guild_id` and optional `channel_id`. Individual `message_id`s are not required.
+>```json
+> {
+>    "service_name": "Discord",
+>    "name": "Message Delete Bulk",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "channel_id": "<CHANNEL_ID>"
+>    },
+>    "trigger_type": "webhook"
+>}
+>```
+
+### Message reaction remove
+
+Triggers when a reaction is removed from a message.  
+Required parameters: `guild_id`, optional `channel_id`, `message_id`.
+>```json
+> {
+>    "service_name": "Discord",
+>    "name": "Message Reaction Remove",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "channel_id": "<CHANNEL_ID>",
+>        "message_id": "<MESSAGE_ID>"
+>    },
+>    "trigger_type": "webhook"
+>}
+>```
+
+### Message reaction remove all
+
+Triggers when all reactions are removed from a message.  
+Required parameters: `guild_id`, optional `channel_id`, `message_id`.
+>```json
+> {
+>    "service_name": "Discord",
+>    "name": "Message Reaction Remove All",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "channel_id": "<CHANNEL_ID>",
+>        "message_id": "<MESSAGE_ID>"
+>    },
+>    "trigger_type": "webhook"
+>}
+>```
+
+### Message reaction remove emoji
+
+Triggers when all reactions of a specific emoji are removed from a message.  
+Required parameters: `guild_id`, optional `channel_id`, `message_id`.
+>```json
+>{
+>    "service_name": "Discord",
+>    "name": "Message Reaction Remove Emoji",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "channel_id": "<CHANNEL_ID>",
+>        "message_id": "<MESSAGE_ID>"
+>    },
+>    "trigger_type": "webhook"
+>}
+>```
+
+### Guild ban add
+
+Triggers when a user is banned from a server.  
+Required parameters: `guild_id` and optionally `user_id`.
+>```json
+>{
+>    "service_name": "Discord",
+>   "name": "Guild Ban Add",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "user_id": "<USER_ID>"
+>    },
+>    "trigger_type": "webhook"
+> }
+>```
+
+### Guild ban remove
+
+Triggers when a user is unbanned from a server.  
+Required parameters: `guild_id` and optionally `user_id`.
+>```json
+> {
+>    "service_name": "Discord",
+>    "name": "Guild Ban Remove",
+>    "input": {
+>        "guild_id": "<GUILD_ID>",
+>        "user_id": "<USER_ID>"
+>    },
+>  "trigger_type": "webhook"
+> }
+>```
+
 ---
 
 # Guild ID
