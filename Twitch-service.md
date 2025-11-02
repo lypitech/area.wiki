@@ -44,7 +44,7 @@ The backend automatically creates and manages **Twitch webhooks** that send thes
 | `event` | `string` | ❌ *(default: "stream.online")* | The type of Twitch event to listen for. |
 
 > [!IMPORTANT]
-> If `event` is not provided or invalid, it will automatically default to `"push"`.
+> If `event` is not provided or invalid, it will automatically default to `"stream.online"`.
 
 ---
 
