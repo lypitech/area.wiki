@@ -182,15 +182,3 @@ When GitHub sends an event to the webhook, the backend receives and forwards it 
 
 This payload is then used by the **Response Service** to execute the corresponding Area.
 
-## Summary
-
-| Key Element | Description |
-|--------------|-------------|
-| **Service key** | `twitch:webhook` |
-| **Supported triggers** | All Twitch EventSub events listed above |
-| **Authentication** | App Token (client credentials) + User OAuth |
-| **Required inputs** | `event` |
-| **Webhook method** | `POST /hooks/twitch/{actionId}?token={secret}` |
-| **Webhook deletion** | `Automatic via Twitch API` |
-| **Output payload** | Full Twitch EventSub payload |
----
