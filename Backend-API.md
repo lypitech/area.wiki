@@ -271,6 +271,14 @@ Log out.
 > }
 > ```
 
+400: Bad Request
+> ```json
+> {
+>   "message": "Could not log out"
+> }
+> ```
+
+
 404: Not found
 > ```json
 > {
