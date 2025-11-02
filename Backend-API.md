@@ -471,6 +471,75 @@ Retrieve the trigger configuration for a specific area of a user.
 
 ---
 
+## Disable an area
+route: _`GET {BASE_URL}/users/:uuid/areas/:area_uuid/disable`_
+
+Disables an area.
+
+**Possible responses:**
+
+200: OK
+> ```json
+> {
+> 	"trigger_uuid": "<TRIGGER_UUID>",
+> 	"response_uuid": "<RESPONSE_UUID>",
+> 	"user_uuid": "<USER_UUID>",
+> 	"name": "Area testing",
+> 	"description": "This is an area for tests purposes only",
+> 	"enabled": <UPDATED_STATE>,
+> 	"disabled_until": null,
+> 	"history": [],
+> 	"uuid": "<UUID>",
+> 	"createdAt": "<TIMESTAMP>",
+> 	"updatedAt": "<TIMESTAMP>"
+> }
+> ```
+
+404: Not Found
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No area found with uuid <AREA_UUID> for user <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+## Enable an area
+route: _`GET {BASE_URL}/users/:uuid/areas/:area_uuid/enable`_
+
+Enables an area.
+
+**Possible responses:**
+
+200: OK
+> ```json
+> {
+> 	"trigger_uuid": "<TRIGGER_UUID>",
+> 	"response_uuid": "<RESPONSE_UUID>",
+> 	"user_uuid": "<USER_UUID>",
+> 	"name": "Area testing",
+> 	"description": "This is an area for tests purposes only",
+> 	"enabled": <UPDATED_STATE>,
+> 	"disabled_until": null,
+> 	"history": [],
+> 	"uuid": "<UUID>",
+> 	"createdAt": "<TIMESTAMP>",
+> 	"updatedAt": "<TIMESTAMP>"
+> }
+> ```
+
+404: Not Found
+> ```json
+> {
+>   "statusCode": 404,
+>   "error": "Not Found",
+>   "message": "No area found with uuid <AREA_UUID> for user <UUID>",
+>   "timestamp": "2025-10-28T10:33:50.888Z"
+> }
+> ```
+
+
 ## Get an AREA's response
 route: _`GET {BASE_URL}/users/:uuid/areas/:area_uuid/response`_
 
