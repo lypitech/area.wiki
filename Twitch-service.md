@@ -1,14 +1,14 @@
 
 ← [[Home]]
 
-# 🐙 Twitch Service
+# Twitch Service
 
 This page describes how to use the **Twitch Service** in the application.  
 It explains **where to find the required information** for proper setup and **how to create _trigger_ elements** linked to this service.
 
 ---
 
-## ⚙️ Overview
+## Overview
 
 The **Twitch Service** allows connecting a Twitch account to the platform in order to trigger automations (Areas) when certain events occur, such as:
 
@@ -21,7 +21,7 @@ The backend automatically creates and manages **Twitch webhooks** that send thes
 
 ---
 
-## 🧩 Twitch Trigger Structure
+## Twitch Trigger Structure
 
 ### Example
 
@@ -43,11 +43,12 @@ The backend automatically creates and manages **Twitch webhooks** that send thes
 |--------|------|-----------|-------------|
 | `event` | `string` | ❌ *(default: "stream.online")* | The type of Twitch event to listen for. |
 
-💡 If `event` is not provided or invalid, it will automatically default to `"push"`.
+> [!IMPORTANT]
+> If `event` is not provided or invalid, it will automatically default to `"push"`.
 
 ---
 
-### 🧠 Supported Events
+### Supported Events
 
 | Event | Description |
 |--------|-------------|
@@ -75,12 +76,12 @@ The backend automatically creates and manages **Twitch webhooks** that send thes
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 The Twitch Service uses an **access token** to communicate with the Twitch API.  
 Two authentication methods are supported:
 
-### 1. 🔑 User OAuth Token
+### 1. User OAuth Token
 
 Created when the user connects their Twitch account via OAuth.  
 Stored in the `Oauth` collection with the fields:
@@ -100,18 +101,18 @@ Stored in the `Oauth` collection with the fields:
 }
 ```
 
-### 2. 🏢 App Token
+### 2. App Token
 
 Generated automatically by the backend via the `client_credentials` flow.  
 This token is required to **create** and **manage** all EventSub subscriptions on Twitch’s API.  
 Some events (like `stream.online`) only require this App Token.
 
-⚠️ **Warning:**  
+> [!WARNING]  
 If no token is available, webhook creation will fail with a **`401 Unauthorized`** error.
 
 ---
 
-## 🔄 Webhook Creation
+## Webhook Creation
 
 When a **Twitch trigger** is created, the backend performs the following steps:
 
@@ -120,12 +121,12 @@ When a **Twitch trigger** is created, the backend performs the following steps:
 		 - the **user’s Twitch OAuth token** (if needed),
         
 	   - and the **App Token** (always required to register the subscription).
-2. 📡 Sends a request to the Twitch API:
+2. Sends a request to the Twitch API:
 
    ```
    POST https://api.twitch.tv/helix/eventsub/subscriptions
    ```
-3. 🧭 Registers a webhook with this structure::
+3. Registers a webhook with this structure:
 
    ```json
 	{
@@ -139,11 +140,11 @@ When a **Twitch trigger** is created, the backend performs the following steps:
 		 }
 	}
    ```
-4. 💾 Cleans up existing subscriptions of the same type to avoid duplication.
+4. Cleans up existing subscriptions of the same type to avoid duplication.
 
 ---
 
-## ❌ Webhook Deletion
+## Webhook Deletion
 
 When a Twitch trigger is deleted or recreated, the backend **automatically removes old subscriptions**:
 
@@ -155,7 +156,7 @@ This prevents reaching Twitch’s limit for “maximum subscriptions per broadca
 
 ---
 
-## 📦 Example Webhook Payload
+## Example Webhook Payload
 
 When GitHub sends an event to the webhook, the backend receives and forwards it in the following format:
 
@@ -181,7 +182,7 @@ When GitHub sends an event to the webhook, the backend receives and forwards it 
 
 This payload is then used by the **Response Service** to execute the corresponding Area.
 
-## 📘 Summary
+## Summary
 
 | Key Element | Description |
 |--------------|-------------|
