@@ -8,7 +8,7 @@ It explains **where to find the required information** for proper setup and **ho
 
 ---
 
-## ⚙️ Overview
+## Overview
 
 The **GitHub Service** allows connecting a GitHub repository to the platform in order to trigger automations (Areas) when certain events occur, such as:
 
@@ -20,7 +20,7 @@ The backend automatically creates and manages **GitHub webhooks** that send thes
 
 ---
 
-## 🧩 GitHub Trigger Structure
+## GitHub Trigger Structure
 
 ### Example
 
@@ -50,7 +50,7 @@ The backend automatically creates and manages **GitHub webhooks** that send thes
 
 ---
 
-### 🧠 Supported Events
+### Supported Events
 
 | Event | Description |
 |--------|-------------|
@@ -60,12 +60,12 @@ The backend automatically creates and manages **GitHub webhooks** that send thes
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 The GitHub Service uses an **access token** to communicate with the GitHub API.  
 Two authentication methods are supported:
 
-### 1. 🔑 Personal Access Token (PAT)
+### 1. Personal Access Token (PAT)
 
 Defined via environment variables:
 
@@ -76,7 +76,7 @@ GITHUB_TOKEN
 GH_TOKEN
 ```
 
-### 2. 🔓 OAuth GitHub Token
+### 2. OAuth GitHub Token
 
 Stored in the database for the connected user.
 
@@ -85,22 +85,22 @@ If no token is available, webhook creation will fail with a **`401 Unauthorized`
 
 ---
 
-## 🔄 Webhook Creation
+## Webhook Creation
 
 When a **GitHub trigger** is created, the backend performs the following steps:
 
-1. 🔑 Retrieves the **user’s GitHub token**.  
-2. 📡 Sends a request to the GitHub API:
+1. Retrieves the **user’s GitHub token**.  
+2. Sends a request to the GitHub API:
 
    ```
    POST https://api.github.com/repos/{owner}/{repo}/hooks
    ```
-3. 🧭 Creates a webhook pointing to the platform callback URL:
+3. Creates a webhook pointing to the platform callback URL:
 
    ```
    {BASE_URL}/hooks/github/{trigger_uuid}?token={webhook_secret}
    ```
-4. 💾 Stores metadata in the database:
+4. Stores metadata in the database:
    - `hookId`
    - `owner`
    - `repo`
@@ -109,7 +109,7 @@ When a **GitHub trigger** is created, the backend performs the following steps:
 
 ---
 
-## ❌ Webhook Deletion
+## Webhook Deletion
 
 When a GitHub trigger is deleted, the backend removes the associated webhook:
 
@@ -121,7 +121,7 @@ If the repository or webhook no longer exists, the error is ignored silently to 
 
 ---
 
-## 🧰 Debug Mode
+## Debug Mode
 
 The **debug mode** enables detailed logs for requests, responses, and API errors.
 
@@ -129,11 +129,11 @@ Activated when:
 - `NODE_ENV` ≠ `"production"`,  
 - or `GITHUB_DEBUG=true`.
 
-🔒 Tokens and secrets are automatically masked in logs to prevent sensitive data exposure.
+Tokens and secrets are automatically masked in logs to prevent sensitive data exposure.
 
 ---
 
-## 📘 Summary
+## Summary
 
 | Key Element | Description |
 |--------------|-------------|
