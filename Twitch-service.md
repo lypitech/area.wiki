@@ -182,7 +182,7 @@ When GitHub sends an event to the webhook, the backend receives and forwards it 
 
 This payload is then used by the **Response Service** to execute the corresponding Area.
 
-## 📘 Summary
+## Summary
 
 | Key Element | Description |
 |--------------|-------------|
