@@ -1,7 +1,7 @@
 
 ← [[Home]]
 
-# 🐙 GitHub Service
+# GitHub Service
 
 This page describes how to use the **GitHub Service** in the application.  
 It explains **where to find the required information** for proper setup and **how to create _trigger_ elements** linked to this service.
@@ -46,7 +46,8 @@ The backend automatically creates and manages **GitHub webhooks** that send thes
 | `repo` | `string` | ✅ | The GitHub repository name. |
 | `event` | `string` | ❌ *(default: "push")* | The type of GitHub event to listen for. Allowed values: `"push"`, `"pull_request"`, `"issues"`. |
 
-💡 If `event` is not provided or invalid, it will automatically default to `"push"`.
+> [!IMPORTANT]
+> If `event` is not provided or invalid, it will automatically default to `"push"`.
 
 ---
 
@@ -80,8 +81,8 @@ GH_TOKEN
 
 Stored in the database for the connected user.
 
-⚠️ **Warning:**  
-If no token is available, webhook creation will fail with a **`401 Unauthorized`** error.
+> [!WARNING]  
+> If no token is available, webhook creation will fail with a **`401 Unauthorized`** error.
 
 ---
 
