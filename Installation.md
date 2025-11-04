@@ -27,16 +27,16 @@ TWITCH_CLIENT_SECRET=// The client secret of your Twitch Developer Application
 DISCORD_APP_ID=// The unique application ID of your Discord bot
 DISCORD_APP_PUBLIC_KEY=// The public key of your Discord bot
 DISCORD_BOT_TOKEN=// The bot token used to authenticate your Discord bot
-NGROK_AUTHTOKEN=// The authtoken from your Ngrok account
+NGROK_AUTHTOKEN=// The auth token from your Ngrok account
 JWT_ACCESS_SECRET=// A long random string used to sign and verify short-lived access tokens
 JWT_REFRESH_SECRET=// A long random string used to sign and verify refresh tokens
-JWT_ACCESS_EXPIRES=15m
-JWT_REFRESH_EXPIRES=7d
+JWT_ACCESS_EXPIRES=15m // Recommended
+JWT_REFRESH_EXPIRES=7d // Recommended
 GITHUB_CLIENT_ID=// The client ID of your GitHub OAuth app (one that works with your web)
 GITHUB_CLIENT_SECRET=// The client secret of your GitHub OAuth app (one that works with your web)
 GITHUB_MOBILE_CLIENT_ID=// The client ID of your GitHub OAuth app (one that works with your mobile app)
 GITHUB_MOBILE_CLIENT_SECRET=// The client secret of your GitHub app (one that works with your mobile app)
-PORT=8080 // The port you want the app to listen on (fallback on 8080)
+PORT=8080 // The port you want the app to listen on (recommended 8080)
 
 ```
 
