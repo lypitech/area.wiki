@@ -40,8 +40,10 @@ GITHUB_CLIENT_SECRET=// The client secret of your GitHub OAuth app (one that wor
 GITHUB_MOBILE_CLIENT_ID=// The client ID of your GitHub OAuth app (one that works with your mobile app)
 GITHUB_MOBILE_CLIENT_SECRET=// The client secret of your GitHub app (one that works with your mobile app)
 PORT=8080 // The port you want the app to listen on (recommended 8080)
-
 ```
+
+> [!NOTE]
+> For Ngrok Authentification token (`NGROK_AUTHTOKEN`), you can learn how to get it by following the [official wiki](https://ngrok.com/download/).
 
 ### Frontend (web)
 
@@ -50,8 +52,8 @@ Rename the `.env.sample` to `.env`, then fill the variable environment with your
 ```env
 VITE_DEFAULT_WEB_URL=// The url you want to back to be exposed on
 VITE_DEFAULT_API_URL=// The url your backend listens to
-VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app
-VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app
+VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app (MUST be same as backend)
+VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (MUST be same as backend)
 ```
 
 ### Mobile
@@ -60,9 +62,9 @@ You can find the `.env.sample` at `frontend/mobile/.env.sample`.
 Rename the `.env.sample` to `.env`, then fill the variable environment with yours.
 ```env
 DEFAULT_API_PORT=// The port you backend listens on
-DEFAULT_API_URL=// The url of your backend
-VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app (on mobile)
-VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (on mobile)
+DEFAULT_API_URL=// The url of your backend (with protocol, without port)
+GITHUB_CLIENT_ID=// The id of your Github Oauth app (MUST be same as backend)
+TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (MUST be same as backend)
 ```
 
 --- 
