@@ -12,7 +12,8 @@ When inviting your bot to your server, make sure you allow him those permissions
 - Moderate Members
 - Read Message History
 - Send Messages
-- View Channels.
+- View Channels
+And make sure you enable the scope `bot` and `applications.commands`.
 
 Once created, you can generate a link with those permissions that will redirect to an authorization site to invite the bot on your server.
 
