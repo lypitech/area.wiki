@@ -8,7 +8,6 @@ For starters, add the app to your server using [this url.](https://discord.com/o
 
 If you want to add your own application (bot), you can create it [here](https://discord.com/developers).
 When inviting your bot to your server, make sure you allow him those permissions:
-- 
 
 During this documentation page, the word `Guild` will be used instead `Server` to comply with [Discord Documentation](https://discord.com/developers/docs/reference).
 
