@@ -8,6 +8,27 @@ It explains **where to find the required information** for proper setup and **ho
 
 ---
 
+## Setup
+
+First, you need to create two Twitch OAuth applications via this [link](https://dev.twitch.tv/console/apps/create), with these parameters:
+- Authorization callback URL
+  - For mobile: Could not test because we don't have HTTPS protocol for mobile. If Twitch somewhen changes their mind, you can set `fr.lypitech.area://oauth-callback/twitch`.
+  - For web: `http://localhost:8081/callback`
+
+> [!CAUTION]
+> For the web redirection URL, make sure you match the port the web listens to, otherwise the redirection will fail.
+
+- Category: Website Integration
+- Client Type: Confidential
+
+Hit "Create".
+
+Now click `Manage` button on your freshly new created application.
+
+You now have the Client ID. For the Client Secret, just generate one and keep it safely stored somewhere. You can now use both in the environment variables!
+
+---
+
 ## Overview
 
 The **Twitch Service** allows connecting a Twitch account to the platform in order to trigger automations (Areas) when certain events occur, such as:
