@@ -12,10 +12,12 @@ cd area/
 ```
 
 > [!IMPORTANT]
-> *Before running the project, setup the `.env` files
+> **Before running the project, setup the `.env` files**
 
 3. Setting up the `environment files`
-First, the backend `environment file at`.
+
+### Backend
+
 You can find the `.env.local.sample` at `backend/.env.local.sample`.
 
 Rename the `.env.local.sample` to `.env.local`, Then fill the different environment variable with yours.
@@ -37,6 +39,30 @@ GITHUB_MOBILE_CLIENT_SECRET=// The client secret of your GitHub app (one that wo
 PORT=8080 // The port you want the app to listen on (fallback on 8080)
 
 ```
+
+### Frontend (web)
+
+You can find the `.env.sample` at `frontend/web/.env.sample`.
+Rename the `.env.sample` to `.env`, then fill the variable environment with yours.
+```env
+VITE_DEFAULT_WEB_URL=// The url you want to back to be exposed on
+VITE_DEFAULT_API_URL=// The url your backend listens to
+VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app
+VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app
+```
+
+### Mobile
+
+You can find the `.env.sample` at `frontend/mobile/.env.sample`.
+Rename the `.env.sample` to `.env`, then fill the variable environment with yours.
+```env
+DEFAULT_API_PORT=// The port you backend listens on
+DEFAULT_API_URL=// The url of your backend
+VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app (on mobile)
+VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (on mobile)
+```
+
+--- 
 
 4. Run the project
 ```sh
