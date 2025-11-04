@@ -16,6 +16,9 @@ cd area/
 
 3. Setting up the `environment files`
 
+> [!NOTE]
+> For the IDs, Secrets etc of any app, you should check the dedicated page of each one of them (example [here](https://github.com/lypitech/area/wiki/Github-service#setup)).
+
 ### Backend
 
 You can find the `.env.local.sample` at `backend/.env.local.sample`.
