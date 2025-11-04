@@ -14,6 +14,7 @@ First, you need to create two GitHub OAuth applications via this [link](https://
 - Authorization callback URL
   - For mobile: `fr.lypitech.area://oauth-callback/github`
   - For web: `http://localhost:8081/callback`
+- Homepage URL: The link to your application's homepage. You can set `http://github.com/lypitech/area`.
 
 > [!CAUTION]
 > For the web redirection URL, make sure you match the port the web listens to, otherwise the redirection will fail.
