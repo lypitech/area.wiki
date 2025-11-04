@@ -8,6 +8,22 @@ It explains **where to find the required information** for proper setup and **ho
 
 ---
 
+## Setup
+
+First, you need to create two GitHub OAuth applications via this [link](https://github.com/settings/applications/new), with these parameters:
+- Authorization callback URL
+  - For mobile: `fr.lypitech.area://oauth-callback/github`
+  - For web: `http://localhost:8081/callback`
+
+> [!CAUTION]
+> For the web redirection URL, make sure you match the port the web listens to, otherwise the redirection will fail.
+
+- Enable Device Flow: OFF
+
+You now have the Client ID and Secret you can use in the environment variables.
+
+---
+
 ## Overview
 
 The **GitHub Service** allows connecting a GitHub repository to the platform in order to trigger automations (Areas) when certain events occur, such as:
