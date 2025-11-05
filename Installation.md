@@ -11,9 +11,6 @@ git clone git:github.com@lypitech/area.git area
 cd area/
 ```
 
-> [!IMPORTANT]
-> **Before running the project, setup the `.env` files**
-
 3. Setting up the `environment files`
 
 > [!NOTE]
