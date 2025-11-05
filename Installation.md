@@ -36,7 +36,7 @@ GITHUB_CLIENT_ID=// The client ID of your GitHub OAuth app (one that works with 
 GITHUB_CLIENT_SECRET=// The client secret of your GitHub OAuth app (one that works with your web)
 GITHUB_MOBILE_CLIENT_ID=// The client ID of your GitHub OAuth app (one that works with your mobile app)
 GITHUB_MOBILE_CLIENT_SECRET=// The client secret of your GitHub app (one that works with your mobile app)
-PORT=8080 // The port you want the app to listen on (recommended 8080)
+PORT=8080 // The port you want the app to listen on (port asked by EPITECH subject is 8080)
 ```
 
 > [!NOTE]
@@ -47,7 +47,7 @@ PORT=8080 // The port you want the app to listen on (recommended 8080)
 You can find the `.env.sample` at `frontend/web/.env.sample`.
 Rename the `.env.sample` to `.env`, then fill the variable environment with yours.
 ```env
-VITE_DEFAULT_WEB_URL=// The url you want to back to be exposed on
+VITE_DEFAULT_WEB_URL=// The url you want to back to be exposed on (port asked by EPITECH subject is 8081)
 VITE_DEFAULT_API_URL=// The url your backend listens to
 VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app (MUST be same as backend)
 VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (MUST be same as backend)
