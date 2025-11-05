@@ -14,7 +14,9 @@ When inviting your bot to your server, make sure you allow him those permissions
 - Send Messages
 - View Channels
 
-And make sure you enable the scope `bot` and `applications.commands`.
+Make sure you enable the scope `bot` and `applications.commands`.
+
+Also make sure you check the option named "Message Content Intent". Otherwise, some features just won't work.
 
 Once created, you can generate a link with those permissions that will redirect to an authorization site to invite the bot on your server.
 
