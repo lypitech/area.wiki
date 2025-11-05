@@ -53,6 +53,8 @@ VITE_GITHUB_CLIENT_ID=// The id of your Github Oauth app (MUST be same as backen
 VITE_TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (MUST be same as backend)
 ```
 
+To run the project locally, the API URL must point to the local IP of your machine, that can be found with the command `ip a` on Linux.
+
 ### Mobile
 
 You can find the `.env.sample` at `frontend/mobile/.env.sample`.
@@ -63,6 +65,10 @@ DEFAULT_API_URL=// The url of your backend (with protocol, without port)
 GITHUB_CLIENT_ID=// The id of your Github Oauth app (MUST be same as backend)
 TWITCH_CLIENT_ID=// The id of your Twitch Oauth app (MUST be same as backend)
 ```
+
+To run the project locally, the API URL must point to the local IP of your machine, that can be found with the command `ip a` on Linux.
+
+That being said, the API URL and port can be edited at runtime in the app.
 
 --- 
 
